@@ -1,0 +1,38 @@
+
+---
+interface Props {
+  icon: string;
+  number: string;
+  title: string;
+  description: string;
+  href: string;
+  linkText?: string;
+  color?: "blue" | "purple" | "green";
+}
+
+const {
+  icon,
+  number,
+  title,
+  description,
+  href,
+  linkText = "Explorar →",
+  color = "blue"
+} = Astro.props;
+---
+
+<article class="feature-card interactive-card" data-reveal data-tilt>
+  <div class:list={["feature-icon", `icon-${color}`]}>
+    {icon}
+  </div>
+
+  <span class="feature-number">{number}</span>
+
+  <h3>{title}</h3>
+
+  <p>{description}</p>
+
+  <a href={href} class="text-link">
+    {linkText}
+  </a>
+</article>

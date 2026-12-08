@@ -1168,3 +1168,337 @@ button {
   font-size: 2rem;
   margin-bottom: 15px;
 }
+
+/* =========================================
+   16. GRID TEMPLATE AREAS
+========================================= */
+
+/* Organización general de la página */
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  grid-template-areas:
+    "hero"
+    "stats"
+    "features"
+    "levels"
+    "cta";
+}
+
+.home-hero {
+  grid-area: hero;
+}
+
+.home-stats {
+  grid-area: stats;
+}
+
+.home-features {
+  grid-area: features;
+}
+
+.home-levels {
+  grid-area: levels;
+}
+
+.home-cta {
+  grid-area: cta;
+}
+
+
+/* Organización de la portada */
+
+.hero-layout {
+  display: grid;
+
+  grid-template-columns: 1.05fr 0.95fr;
+
+  grid-template-areas:
+    "hero-content hero-visual";
+
+  align-items: center;
+  gap: 45px;
+}
+
+.hero-content {
+  grid-area: hero-content;
+}
+
+.hero-visual {
+  grid-area: hero-visual;
+}
+
+
+/* Organización de las características */
+
+.feature-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  grid-template-areas:
+    "feature-one feature-two feature-three";
+
+  gap: 22px;
+}
+
+.feature-card:nth-child(1) {
+  grid-area: feature-one;
+}
+
+.feature-card:nth-child(2) {
+  grid-area: feature-two;
+}
+
+.feature-card:nth-child(3) {
+  grid-area: feature-three;
+}
+
+
+/* Organización de los niveles */
+
+.level-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  grid-template-areas:
+    "level-one level-two level-three";
+
+  gap: 22px;
+}
+
+.level-card:nth-child(1) {
+  grid-area: level-one;
+}
+
+.level-card:nth-child(2) {
+  grid-area: level-two;
+}
+
+.level-card:nth-child(3) {
+  grid-area: level-three;
+}
+
+
+/* =========================================
+   17. BARRA DE DESPLAZAMIENTO
+========================================= */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 0%;
+  height: 3px;
+
+  z-index: 200;
+
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    var(--purple),
+    var(--green)
+  );
+
+  box-shadow: 0 0 12px rgba(69, 201, 245, 0.5);
+}
+
+
+/* =========================================
+   18. EFECTOS EN TARJETAS
+========================================= */
+
+.interactive-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.feature-card,
+.level-card {
+  transform-style: preserve-3d;
+}
+
+.feature-icon,
+.level-art > span {
+  transition: transform 0.35s ease;
+}
+
+.feature-card:hover .feature-icon {
+  transform: translateZ(20px) scale(1.08) rotate(-5deg);
+}
+
+.level-card:hover .level-art > span {
+  transform: translateZ(25px) scale(1.18) rotate(-6deg);
+}
+
+
+/* =========================================
+   19. EFECTO DE BRILLO EN BOTONES
+========================================= */
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-primary::after {
+  content: "";
+
+  position: absolute;
+
+  left: var(--mouse-x, 50%);
+  top: var(--mouse-y, 50%);
+
+  width: 100px;
+  height: 100px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.3);
+  filter: blur(30px);
+
+  transform: translate(-50%, -50%);
+
+  opacity: 0;
+  transition: opacity 0.25s;
+
+  z-index: -1;
+}
+
+.btn-primary:hover::after {
+  opacity: 1;
+}
+
+
+/* =========================================
+   20. FONDOS ANIMADOS
+========================================= */
+
+.hero-background::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background-image: radial-gradient(
+    rgba(100, 180, 240, 0.18) 1px,
+    transparent 1px
+  );
+
+  background-size: 35px 35px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 85%
+  );
+
+  opacity: 0.35;
+
+  animation: background-move 25s linear infinite;
+}
+
+@keyframes background-move {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 140px 140px;
+  }
+}
+
+
+/* =========================================
+   21. ANIMACIÓN DE LOS TÍTULOS
+========================================= */
+
+.section-heading h2,
+.levels-heading h2 {
+  transition: color 0.3s;
+}
+
+.section-heading:hover h2 {
+  color: var(--primary);
+}
+
+
+/* =========================================
+   22. RESPONSIVE CON GRID AREAS
+========================================= */
+
+@media (max-width: 900px) {
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+      "hero-content"
+      "hero-visual";
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+
+    grid-template-areas:
+      "feature-one feature-two"
+      "feature-three feature-three";
+  }
+
+  .level-grid {
+    grid-template-columns: repeat(2, 1fr);
+
+    grid-template-areas:
+      "level-one level-two"
+      "level-three level-three";
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+      "feature-one"
+      "feature-two"
+      "feature-three";
+  }
+
+  .level-grid {
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+      "level-one"
+      "level-two"
+      "level-three";
+  }
+
+}
+
+
+/* =========================================
+   23. ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-background::after {
+    animation: none;
+  }
+
+  .interactive-card {
+    transform: none !important;
+  }
+
+  .scroll-progress {
+    transition: none;
+  }
+
+}

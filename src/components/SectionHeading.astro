@@ -1,0 +1,29 @@
+
+---
+interface Props {
+  label: string;
+  title: string;
+  highlight?: string;
+  description: string;
+  align?: "center" | "left";
+}
+
+const {
+  label,
+  title,
+  highlight = "",
+  description,
+  align = "center"
+} = Astro.props;
+---
+
+<div class:list={["section-heading", `heading-${align}`]}>
+  <span class="section-label">{label}</span>
+
+  <h2>
+    {title}
+    {highlight && <span>{highlight}</span>}
+  </h2>
+
+  <p>{description}</p>
+</div>

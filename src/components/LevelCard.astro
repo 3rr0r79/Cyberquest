@@ -1,0 +1,53 @@
+
+---
+interface Props {
+  icon: string;
+  number: string;
+  category: string;
+  title: string;
+  description: string;
+  href: string;
+  image?: string;
+  color?: "purple" | "blue" | "green";
+}
+
+const {
+  icon,
+  number,
+  category,
+  title,
+  description,
+  href,
+  image,
+  color = "blue"
+} = Astro.props;
+---
+
+<article class="level-card interactive-card" data-reveal data-tilt>
+
+  <div class:list={["level-art", `${color}-art`]}>
+
+    {image ? (
+      <img src={image} alt={title} loading="lazy" />
+    ) : (
+      <span>{icon}</span>
+    )}
+
+    <small>{number}</small>
+  </div>
+
+  <div class="level-content">
+
+    <span class="level-category">{category}</span>
+
+    <h3>{title}</h3>
+
+    <p>{description}</p>
+
+    <a href={href} class="text-link">
+      Explorar tema →
+    </a>
+
+  </div>
+
+</article>

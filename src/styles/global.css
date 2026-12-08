@@ -1502,3 +1502,475 @@ button {
   }
 
 }
+
+/* =========================================
+   CYBERQUEST - CATÁLOGO DE NIVELES
+========================================= */
+
+.levels-page {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 65px 0 90px;
+}
+
+/* HERO */
+
+.levels-hero {
+  max-width: 720px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.levels-hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.7rem);
+  line-height: 1.12;
+  margin: 15px 0;
+  letter-spacing: -1.5px;
+}
+
+.levels-hero h1 span {
+  color: var(--primary, #60a5fa);
+}
+
+.levels-hero p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--text-secondary, #9ca3af);
+  line-height: 1.8;
+}
+
+.levels-page .section-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--primary, #60a5fa);
+}
+
+/* PROGRESS SUMMARY */
+
+.levels-summary {
+  max-width: 760px;
+  margin: 0 auto 80px;
+  padding: 25px;
+  border: 1px solid var(--border, rgba(148,163,184,.2));
+  background: var(--card-bg, rgba(255,255,255,.03));
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 25px;
+  transition: border-color .3s, transform .3s;
+}
+
+.levels-summary:hover {
+  border-color: var(--primary, #60a5fa);
+  transform: translateY(-3px);
+}
+
+.summary-information {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.summary-icon,
+.tip-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--primary, #60a5fa);
+  background: rgba(59,130,246,.12);
+}
+
+.summary-information h2 {
+  font-size: 1.1rem;
+  margin: 0 0 5px;
+}
+
+.summary-information p {
+  margin: 0;
+  font-size: .85rem;
+  color: var(--text-secondary, #9ca3af);
+}
+
+.summary-stats {
+  display: flex;
+  gap: 28px;
+  text-align: right;
+}
+
+.summary-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.summary-stats strong {
+  font-size: 1.5rem;
+}
+
+.summary-stats span {
+  font-size: .72rem;
+  color: var(--text-secondary, #9ca3af);
+}
+
+.summary-progress {
+  grid-column: 1 / -1;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: .8rem;
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  height: 9px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--border, rgba(148,163,184,.2));
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  transition: width .7s ease;
+}
+
+/* ROUTE HEADING */
+
+.route-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 55px;
+}
+
+.route-heading h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 10px 0;
+}
+
+.route-heading p {
+  color: var(--text-secondary, #9ca3af);
+  font-size: .9rem;
+}
+
+.route-count {
+  font-size: .8rem;
+  color: var(--text-secondary, #9ca3af);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* LEVEL MAP */
+
+.level-map {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 35px;
+  padding: 15px 0;
+}
+
+/* Línea que conecta los niveles */
+
+.level-map::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 2px dashed var(--border, rgba(148,163,184,.3));
+}
+
+/* LEVEL NODE */
+
+.level-node {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  animation: level-appear .6s both;
+}
+
+.level-node:nth-child(2) {
+  animation-delay: .08s;
+}
+
+.level-node:nth-child(3) {
+  animation-delay: .16s;
+}
+
+.level-node:nth-child(4) {
+  animation-delay: .24s;
+}
+
+.level-node:nth-child(5) {
+  animation-delay: .32s;
+}
+
+.level-node.align-left .level-card {
+  transform: translateX(-100px);
+}
+
+.level-node.align-right .level-card {
+  transform: translateX(100px);
+}
+
+/* LEVEL CARD */
+
+.level-card {
+  display: block;
+  width: min(390px, 100%);
+  padding: 23px;
+  border: 1px solid var(--border, rgba(148,163,184,.2));
+  border-radius: 19px;
+  background: var(--card-bg, rgba(255,255,255,.04));
+  color: var(--text, inherit);
+  text-decoration: none;
+  transition:
+    transform .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease,
+    opacity .3s ease;
+}
+
+a.level-card:hover {
+  transform: translateY(-7px) !important;
+  border-color: var(--primary, #60a5fa);
+  box-shadow: 0 15px 35px rgba(59,130,246,.12);
+}
+
+.level-card-top,
+.level-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.level-number {
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--text-secondary, #9ca3af);
+}
+
+.level-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.level-status.available {
+  color: #22c55e;
+}
+
+.level-status.locked {
+  color: var(--text-secondary, #9ca3af);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px rgba(34,197,94,.5);
+}
+
+.level-card-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  margin: 24px 0;
+}
+
+.level-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: var(--primary, #60a5fa);
+  background: rgba(59,130,246,.12);
+}
+
+.level-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+.level-information h3 {
+  font-size: 1.12rem;
+  margin: 2px 0 8px;
+}
+
+.level-information p {
+  color: var(--text-secondary, #9ca3af);
+  font-size: .83rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.level-card-bottom {
+  padding-top: 17px;
+  border-top: 1px solid var(--border, rgba(148,163,184,.2));
+}
+
+.level-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.level-metadata span {
+  font-size: .72rem;
+  color: var(--text-secondary, #9ca3af);
+}
+
+.level-action {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--primary, #60a5fa);
+  white-space: nowrap;
+}
+
+.locked-action {
+  color: var(--text-secondary, #9ca3af);
+  font-size: .7rem;
+}
+
+.level-node.is-locked .level-card {
+  opacity: .62;
+  cursor: not-allowed;
+}
+
+.level-node.is-locked .level-icon {
+  color: var(--text-secondary, #9ca3af);
+  background: rgba(148,163,184,.1);
+}
+
+/* TIP */
+
+.levels-tip {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  max-width: 760px;
+  margin: 75px auto 0;
+  padding: 22px;
+  border: 1px solid var(--border, rgba(148,163,184,.2));
+  border-radius: 17px;
+  background: var(--card-bg, rgba(255,255,255,.03));
+}
+
+.levels-tip h3 {
+  margin: 0 0 6px;
+  font-size: .95rem;
+}
+
+.levels-tip p {
+  margin: 0;
+  font-size: .82rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #9ca3af);
+}
+
+/* ANIMATION */
+
+@keyframes level-appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .levels-page {
+    padding-top: 45px;
+  }
+
+  .levels-summary {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 20px;
+    margin-bottom: 60px;
+  }
+
+  .summary-stats {
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .route-heading {
+    align-items: flex-start;
+  }
+
+  .route-count {
+    display: none;
+  }
+
+  .level-map {
+    align-items: stretch;
+    padding-left: 35px;
+    gap: 25px;
+  }
+
+  .level-map::before {
+    left: 11px;
+  }
+
+  .level-node {
+    justify-content: stretch;
+  }
+
+  .level-node.align-left .level-card,
+  .level-node.align-right .level-card {
+    transform: none;
+  }
+
+  .level-card {
+    width: 100%;
+    padding: 19px;
+  }
+
+  .level-card-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .levels-tip {
+    margin-top: 55px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .level-node {
+    animation: none;
+  }
+
+  .level-card,
+  .levels-summary,
+  .progress-fill {
+    transition: none;
+  }
+}

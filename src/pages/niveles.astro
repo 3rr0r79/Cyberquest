@@ -1,31 +1,176 @@
 
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import LevelCard from "../components/levels/LevelCard.astro";
+
+const levels = [
+  {
+    number: "01",
+    title: "El misterio del mensaje",
+    description: "Descubre qué es el phishing y aprende a reconocer los primeros mensajes sospechosos.",
+    difficulty: "Principiante",
+    lessons: 2,
+    icon: "mail",
+    status: "available",
+    alignment: "center",
+    href: "/niveles/nivel-1"
+  },
+  {
+    number: "02",
+    title: "La trampa digital",
+    description: "Identifica falsas promociones, mensajes urgentes y técnicas de engaño.",
+    difficulty: "Principiante",
+    lessons: 3,
+    icon: "alert",
+    status: "locked",
+    alignment: "left"
+  },
+  {
+    number: "03",
+    title: "Protege tu identidad",
+    description: "Aprende a proteger tus contraseñas, cuentas e información personal.",
+    difficulty: "Intermedio",
+    lessons: 3,
+    icon: "shield",
+    status: "locked",
+    alignment: "right"
+  },
+  {
+    number: "04",
+    title: "Investigación en la red",
+    description: "Investiga páginas web, enlaces y aplicaciones sospechosas.",
+    difficulty: "Intermedio",
+    lessons: 3,
+    icon: "globe",
+    status: "locked",
+    alignment: "left"
+  },
+  {
+    number: "05",
+    title: "La última defensa",
+    description: "Demuestra tus conocimientos resolviendo diferentes situaciones de ciberseguridad.",
+    difficulty: "Avanzado",
+    lessons: 4,
+    icon: "flag",
+    status: "locked",
+    alignment: "center"
+  }
+];
+
+const completedLevels = 0;
+const totalStars = 15;
+const earnedStars = 0;
+const progress = (completedLevels / levels.length) * 100;
 ---
 
-<MainLayout title="Niveles | CyberQuest">
+<MainLayout
+  title="Niveles | CyberQuest"
+  description="Aprende ciberseguridad mediante lecciones, desafíos y actividades interactivas."
+>
+  <div class="levels-page">
 
-  <section class="container">
+    <!-- INTRODUCCIÓN -->
+    <section class="levels-hero">
+      <span class="section-label">TU RUTA DE APRENDIZAJE</span>
 
-    <div class="page-header">
-      <h1>Niveles de aprendizaje</h1>
+      <h1>
+        Prepárate para tu próxima
+        <span>misión digital.</span>
+      </h1>
+
       <p>
-        Avanza por diferentes etapas y desarrolla tus conocimientos
-        sobre ciberseguridad.
+        Explora los niveles de CyberQuest, aprende a reconocer
+        amenazas digitales y conviértete en un experto en
+        seguridad en internet.
       </p>
-    </div>
+    </section>
 
-    <div class="placeholder-section">
+    <!-- PROGRESO -->
+    <section class="levels-summary">
+      <div class="summary-information">
+        <div class="summary-icon">
+          <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            width="25" height="25">
+            <path d="M12 3v18M3 12h18"/>
+            <circle cx="12" cy="12" r="9"/>
+          </svg>
+        </div>
+
+        <div>
+          <h2>Tu progreso</h2>
+          <p>Continúa avanzando en tu aprendizaje.</p>
+        </div>
+      </div>
+
+      <div class="summary-stats">
+        <div>
+          <strong>{completedLevels}/{levels.length}</strong>
+          <span>Niveles completados</span>
+        </div>
+
+        <div>
+          <strong>{earnedStars}/{totalStars}</strong>
+          <span>Estrellas obtenidas</span>
+        </div>
+      </div>
+
+      <div class="summary-progress">
+        <div class="progress-label">
+          <span>Progreso general</span>
+          <strong>{progress}%</strong>
+        </div>
+
+        <div class="progress-track">
+          <div
+            class="progress-fill"
+            style={`width: ${progress}%`}
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPA DE NIVELES -->
+    <section class="levels-route">
+
+      <div class="route-heading">
+        <div>
+          <span class="section-label">CINCO MISIONES</span>
+          <h2>Tu camino hacia la ciberseguridad</h2>
+          <p>Completa cada misión para desbloquear la siguiente.</p>
+        </div>
+
+        <span class="route-count">01 — 05</span>
+      </div>
+
+      <div class="level-map">
+        {levels.map((level) => (
+          <LevelCard {...level} />
+        ))}
+      </div>
+
+    </section>
+
+    <!-- CONSEJO -->
+    <section class="levels-tip">
+      <div class="tip-icon">
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8"
+          width="25" height="25">
+          <path d="M9 18h6"/>
+          <path d="M10 22h4"/>
+          <path d="M8 14c-1.5-1.1-2.5-2.8-2.5-4.8a6.5 6.5 0 1 1 13 0c0 2-1 3.7-2.5 4.8-.8.6-1 1.3-1 2h-6c0-.7-.2-1.4-1-2Z"/>
+        </svg>
+      </div>
+
       <div>
-        <div class="card-icon">🎯</div>
-        <h2>Próximamente: tus niveles</h2>
+        <h3>Consejo de seguridad</h3>
         <p>
-          Aquí estarán organizadas las etapas de aprendizaje
-          de CyberQuest.
+          Antes de abrir un enlace, comprueba quién lo envía
+          y asegúrate de que la dirección sea legítima.
         </p>
       </div>
-    </div>
+    </section>
 
-  </section>
-
+  </div>
 </MainLayout>

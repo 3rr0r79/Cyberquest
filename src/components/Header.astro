@@ -1,0 +1,81 @@
+
+---
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const links = [
+  { name: "Inicio", href: "/" },
+  { name: "Niveles", href: "/niveles" },
+  { name: "Desafíos", href: "/desafios" },
+  { name: "Progreso", href: "/progreso" },
+  { name: "Guía", href: "/guia" },
+];
+---
+
+<header class="site-header">
+  <div class="header-container">
+
+    <a href="/" class="brand">
+      <span class="brand-icon">C</span>
+      <span>Cyber<span class="brand-highlight">Quest</span></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            "nav-link",
+            { active: currentPath === link.href }
+          ]}
+        >
+          {link.name}
+        </a>
+      ))}
+    </nav>
+
+    <button
+      class="theme-button"
+      id="theme-toggle"
+      type="button"
+      aria-label="Cambiar tema"
+    >
+      <span id="theme-icon">☀</span>
+    </button>
+
+  </div>
+</header>
+
+<script>
+  const themeButton = document.querySelector("#theme-toggle");
+  const themeIcon = document.querySelector("#theme-icon");
+  const root = document.documentElement;
+
+  const savedTheme = localStorage.getItem("cyberquest-theme");
+
+  if (savedTheme === "light" || savedTheme === "dark") {
+    root.setAttribute("data-theme", savedTheme);
+  }
+
+  function updateIcon() {
+    const currentTheme = root.getAttribute("data-theme");
+    if (themeIcon) {
+      themeIcon.textContent = currentTheme === "dark" ? "☀" : "☾";
+    }
+  }
+
+  updateIcon();
+
+  themeButton?.addEventListener("click", () => {
+    const currentTheme = root.getAttribute("data-theme");
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+    root.setAttribute("data-theme", newTheme);
+    localStorage.setItem("cyberquest-theme", newTheme);
+
+    updateIcon();
+  });
+</script>
